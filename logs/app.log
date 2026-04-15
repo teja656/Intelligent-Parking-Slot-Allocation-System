@@ -1,0 +1,513 @@
+App started
+YOLOv8 model loaded successfully
+Face analysis completed
+Prediction made successfully
+MongoDB connection established2025-11-10 23:51:53,249 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-10 23:52:00,067 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-10 23:52:00,067 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-10 23:52:00,071 - INFO -  * Restarting with stat
+2025-11-10 23:52:17,384 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-10 23:52:28,233 - WARNING -  * Debugger is active!
+2025-11-10 23:52:28,236 - INFO -  * Debugger PIN: 485-590-010
+2025-11-10 23:54:57,106 - INFO - 127.0.0.1 - - [10/Nov/2025 23:54:57] "GET / HTTP/1.1" 200 -
+2025-11-10 23:54:57,259 - INFO - 127.0.0.1 - - [10/Nov/2025 23:54:57] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-11-10 23:54:57,588 - INFO - 127.0.0.1 - - [10/Nov/2025 23:54:57] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-11-10 23:55:05,539 - INFO - [UPLOAD] Received image: op1.jpeg
+2025-11-10 23:55:06,369 - INFO - [YOLO] Detected 4 people in op1.jpeg
+2025-11-10 23:56:02,993 - INFO - [FACE_ANALYSIS] Analyzed 4 faces from op1.jpeg
+2025-11-10 23:56:03,123 - INFO - Assigned parking slot 631 (Mid Zone) for predicted time 77.34 mins
+2025-11-10 23:56:03,523 - INFO - [DB_INSERT] Visitor data inserted with ID 69122e3b0b9145b81221aebe
+2025-11-10 23:56:03,524 - INFO - [ANALYSIS] Image op1.jpeg: 4 people, Predicted 77.34 min, Slot 631
+2025-11-10 23:56:03,746 - INFO - 127.0.0.1 - - [10/Nov/2025 23:56:03] "POST /analyze HTTP/1.1" 200 -
+2025-11-10 23:56:04,033 - INFO - 127.0.0.1 - - [10/Nov/2025 23:56:04] "GET /static/uploads/op1.jpeg HTTP/1.1" 200 -
+2025-11-10 23:56:04,036 - INFO - 127.0.0.1 - - [10/Nov/2025 23:56:04] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-10 23:56:04,062 - INFO - 127.0.0.1 - - [10/Nov/2025 23:56:04] "GET /static/uploads/annotated/op1.jpeg HTTP/1.1" 200 -
+2025-11-10 23:56:40,861 - INFO - 127.0.0.1 - - [10/Nov/2025 23:56:40] "GET / HTTP/1.1" 200 -
+2025-11-10 23:56:40,894 - INFO - 127.0.0.1 - - [10/Nov/2025 23:56:40] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-10 23:56:50,240 - INFO - 127.0.0.1 - - [10/Nov/2025 23:56:50] "GET / HTTP/1.1" 200 -
+2025-11-10 23:56:50,273 - INFO - 127.0.0.1 - - [10/Nov/2025 23:56:50] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-10 23:59:17,918 - INFO - [UPLOAD] Received image: WIN_20251110_19_41_15_Pro.jpg
+2025-11-10 23:59:18,544 - INFO - [YOLO] Detected 1 people in WIN_20251110_19_41_15_Pro.jpg
+2025-11-10 23:59:20,373 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from WIN_20251110_19_41_15_Pro.jpg
+2025-11-10 23:59:20,409 - INFO - Assigned parking slot 52 (Near Entrance) for predicted time 29.03 mins
+2025-11-10 23:59:20,447 - INFO - [DB_INSERT] Visitor data inserted with ID 69122f000b9145b81221aec2
+2025-11-10 23:59:20,447 - INFO - [ANALYSIS] Image WIN_20251110_19_41_15_Pro.jpg: 1 people, Predicted 29.03 min, Slot 52
+2025-11-10 23:59:20,448 - INFO - 127.0.0.1 - - [10/Nov/2025 23:59:20] "POST /analyze HTTP/1.1" 200 -
+2025-11-10 23:59:20,474 - INFO - 127.0.0.1 - - [10/Nov/2025 23:59:20] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-10 23:59:20,483 - INFO - 127.0.0.1 - - [10/Nov/2025 23:59:20] "GET /static/uploads/WIN_20251110_19_41_15_Pro.jpg HTTP/1.1" 200 -
+2025-11-10 23:59:20,503 - INFO - 127.0.0.1 - - [10/Nov/2025 23:59:20] "GET /static/uploads/annotated/WIN_20251110_19_41_15_Pro.jpg HTTP/1.1" 200 -
+2025-11-10 23:59:34,649 - INFO - 127.0.0.1 - - [10/Nov/2025 23:59:34] "GET / HTTP/1.1" 200 -
+2025-11-10 23:59:34,692 - INFO - 127.0.0.1 - - [10/Nov/2025 23:59:34] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:01:49,476 - INFO - [UPLOAD] Received image: op1.jpeg
+2025-11-11 00:01:49,754 - INFO - [YOLO] Detected 4 people in op1.jpeg
+2025-11-11 00:01:54,025 - INFO - [FACE_ANALYSIS] Analyzed 4 faces from op1.jpeg
+2025-11-11 00:01:54,039 - INFO - Assigned parking slot 206 (Mid Zone) for predicted time 77.34 mins
+2025-11-11 00:01:54,049 - INFO - [DB_INSERT] Visitor data inserted with ID 69122f9a0b9145b81221aec5
+2025-11-11 00:01:54,050 - INFO - [ANALYSIS] Image op1.jpeg: 4 people, Predicted 77.34 min, Slot 206
+2025-11-11 00:01:54,051 - INFO - 127.0.0.1 - - [11/Nov/2025 00:01:54] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:01:54,073 - INFO - 127.0.0.1 - - [11/Nov/2025 00:01:54] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:01:54,076 - INFO - 127.0.0.1 - - [11/Nov/2025 00:01:54] "GET /static/uploads/op1.jpeg HTTP/1.1" 200 -
+2025-11-11 00:01:54,092 - INFO - 127.0.0.1 - - [11/Nov/2025 00:01:54] "GET /static/uploads/annotated/op1.jpeg HTTP/1.1" 200 -
+2025-11-11 00:02:24,038 - INFO - 127.0.0.1 - - [11/Nov/2025 00:02:24] "GET / HTTP/1.1" 200 -
+2025-11-11 00:02:24,073 - INFO - 127.0.0.1 - - [11/Nov/2025 00:02:24] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:07:32,495 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-11-11_at_00.06.36_1dfd3f23.jpg
+2025-11-11 00:07:32,761 - INFO - [YOLO] Detected 2 people in WhatsApp_Image_2025-11-11_at_00.06.36_1dfd3f23.jpg
+2025-11-11 00:07:36,708 - INFO - [FACE_ANALYSIS] Analyzed 2 faces from WhatsApp_Image_2025-11-11_at_00.06.36_1dfd3f23.jpg
+2025-11-11 00:07:36,974 - INFO - Assigned parking slot 690 (Mid Zone) for predicted time 44.67 mins
+2025-11-11 00:07:37,030 - INFO - [DB_INSERT] Visitor data inserted with ID 691230f00b9145b81221aec8
+2025-11-11 00:07:37,031 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-11-11_at_00.06.36_1dfd3f23.jpg: 2 people, Predicted 44.67 min, Slot 690
+2025-11-11 00:07:37,033 - INFO - 127.0.0.1 - - [11/Nov/2025 00:07:37] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:07:37,159 - INFO - 127.0.0.1 - - [11/Nov/2025 00:07:37] "GET /static/uploads/WhatsApp_Image_2025-11-11_at_00.06.36_1dfd3f23.jpg HTTP/1.1" 200 -
+2025-11-11 00:07:37,162 - INFO - 127.0.0.1 - - [11/Nov/2025 00:07:37] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:07:37,185 - INFO - 127.0.0.1 - - [11/Nov/2025 00:07:37] "GET /static/uploads/annotated/WhatsApp_Image_2025-11-11_at_00.06.36_1dfd3f23.jpg HTTP/1.1" 200 -
+2025-11-11 00:08:16,858 - INFO - 127.0.0.1 - - [11/Nov/2025 00:08:16] "GET / HTTP/1.1" 200 -
+2025-11-11 00:08:16,898 - INFO - 127.0.0.1 - - [11/Nov/2025 00:08:16] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:09:24,816 - INFO - [UPLOAD] Received image: op2.jpg
+2025-11-11 00:09:25,134 - INFO - [YOLO] Detected 9 people in op2.jpg
+2025-11-11 00:09:37,104 - INFO - [FACE_ANALYSIS] Analyzed 9 faces from op2.jpg
+2025-11-11 00:09:37,116 - INFO - Assigned parking slot 895 (Far Zone) for predicted time 126.79 mins
+2025-11-11 00:09:37,126 - INFO - [DB_INSERT] Visitor data inserted with ID 691231690b9145b81221aecb
+2025-11-11 00:09:37,128 - INFO - [ANALYSIS] Image op2.jpg: 9 people, Predicted 126.79 min, Slot 895
+2025-11-11 00:09:37,130 - INFO - 127.0.0.1 - - [11/Nov/2025 00:09:37] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:09:37,157 - INFO - 127.0.0.1 - - [11/Nov/2025 00:09:37] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:09:37,160 - INFO - 127.0.0.1 - - [11/Nov/2025 00:09:37] "GET /static/uploads/op2.jpg HTTP/1.1" 200 -
+2025-11-11 00:09:37,191 - INFO - 127.0.0.1 - - [11/Nov/2025 00:09:37] "GET /static/uploads/annotated/op2.jpg HTTP/1.1" 200 -
+2025-11-11 00:10:31,366 - INFO - 127.0.0.1 - - [11/Nov/2025 00:10:31] "GET / HTTP/1.1" 200 -
+2025-11-11 00:10:31,410 - INFO - 127.0.0.1 - - [11/Nov/2025 00:10:31] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:11:26,919 - INFO - 127.0.0.1 - - [11/Nov/2025 00:11:26] "GET / HTTP/1.1" 200 -
+2025-11-11 00:11:26,936 - INFO - 127.0.0.1 - - [11/Nov/2025 00:11:26] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:12:23,982 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-11-11_at_00.12.05_8c1bd568.jpg
+2025-11-11 00:12:24,262 - INFO - [YOLO] Detected 1 people in WhatsApp_Image_2025-11-11_at_00.12.05_8c1bd568.jpg
+2025-11-11 00:12:25,766 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from WhatsApp_Image_2025-11-11_at_00.12.05_8c1bd568.jpg
+2025-11-11 00:12:25,788 - INFO - Assigned parking slot 21 (Near Entrance) for predicted time 25.09 mins
+2025-11-11 00:12:25,803 - INFO - [DB_INSERT] Visitor data inserted with ID 691232110b9145b81221aecf
+2025-11-11 00:12:25,803 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-11-11_at_00.12.05_8c1bd568.jpg: 1 people, Predicted 25.09 min, Slot 21
+2025-11-11 00:12:25,804 - INFO - 127.0.0.1 - - [11/Nov/2025 00:12:25] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:12:25,834 - INFO - 127.0.0.1 - - [11/Nov/2025 00:12:25] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:12:25,839 - INFO - 127.0.0.1 - - [11/Nov/2025 00:12:25] "GET /static/uploads/WhatsApp_Image_2025-11-11_at_00.12.05_8c1bd568.jpg HTTP/1.1" 200 -
+2025-11-11 00:12:25,866 - INFO - 127.0.0.1 - - [11/Nov/2025 00:12:25] "GET /static/uploads/annotated/WhatsApp_Image_2025-11-11_at_00.12.05_8c1bd568.jpg HTTP/1.1" 200 -
+2025-11-11 00:12:50,540 - INFO - 127.0.0.1 - - [11/Nov/2025 00:12:50] "GET / HTTP/1.1" 200 -
+2025-11-11 00:12:50,578 - INFO - 127.0.0.1 - - [11/Nov/2025 00:12:50] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:12:56,412 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-11-11_at_00.12.17_0c3b33ba.jpg
+2025-11-11 00:12:56,706 - INFO - [YOLO] Detected 2 people in WhatsApp_Image_2025-11-11_at_00.12.17_0c3b33ba.jpg
+2025-11-11 00:13:00,277 - INFO - [FACE_ANALYSIS] Analyzed 2 faces from WhatsApp_Image_2025-11-11_at_00.12.17_0c3b33ba.jpg
+2025-11-11 00:13:00,295 - INFO - Assigned parking slot 548 (Mid Zone) for predicted time 39.98 mins
+2025-11-11 00:13:00,306 - INFO - [DB_INSERT] Visitor data inserted with ID 691232340b9145b81221aed2
+2025-11-11 00:13:00,306 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-11-11_at_00.12.17_0c3b33ba.jpg: 2 people, Predicted 39.98 min, Slot 548
+2025-11-11 00:13:00,307 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:00] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:13:00,332 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:00] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:13:00,343 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:00] "GET /static/uploads/WhatsApp_Image_2025-11-11_at_00.12.17_0c3b33ba.jpg HTTP/1.1" 200 -
+2025-11-11 00:13:00,364 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:00] "GET /static/uploads/annotated/WhatsApp_Image_2025-11-11_at_00.12.17_0c3b33ba.jpg HTTP/1.1" 200 -
+2025-11-11 00:13:30,877 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:30] "GET / HTTP/1.1" 200 -
+2025-11-11 00:13:30,905 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:30] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:13:47,013 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-11-11_at_00.12.47_f5ee7cb1.jpg
+2025-11-11 00:13:47,352 - INFO - [YOLO] Detected 1 people in WhatsApp_Image_2025-11-11_at_00.12.47_f5ee7cb1.jpg
+2025-11-11 00:13:48,460 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from WhatsApp_Image_2025-11-11_at_00.12.47_f5ee7cb1.jpg
+2025-11-11 00:13:48,474 - INFO - Assigned parking slot 63 (Near Entrance) for predicted time 25.51 mins
+2025-11-11 00:13:48,484 - INFO - [DB_INSERT] Visitor data inserted with ID 691232640b9145b81221aed5
+2025-11-11 00:13:48,484 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-11-11_at_00.12.47_f5ee7cb1.jpg: 1 people, Predicted 25.51 min, Slot 63
+2025-11-11 00:13:48,485 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:48] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:13:48,537 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:48] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:13:48,549 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:48] "GET /static/uploads/WhatsApp_Image_2025-11-11_at_00.12.47_f5ee7cb1.jpg HTTP/1.1" 200 -
+2025-11-11 00:13:48,565 - INFO - 127.0.0.1 - - [11/Nov/2025 00:13:48] "GET /static/uploads/annotated/WhatsApp_Image_2025-11-11_at_00.12.47_f5ee7cb1.jpg HTTP/1.1" 200 -
+2025-11-11 00:14:29,639 - INFO - 127.0.0.1 - - [11/Nov/2025 00:14:29] "GET / HTTP/1.1" 200 -
+2025-11-11 00:14:29,679 - INFO - 127.0.0.1 - - [11/Nov/2025 00:14:29] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:14:50,386 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-11-11_at_00.14.37_e8991222.jpg
+2025-11-11 00:14:50,713 - INFO - [YOLO] Detected 3 people in WhatsApp_Image_2025-11-11_at_00.14.37_e8991222.jpg
+2025-11-11 00:14:55,877 - INFO - [FACE_ANALYSIS] Analyzed 3 faces from WhatsApp_Image_2025-11-11_at_00.14.37_e8991222.jpg
+2025-11-11 00:14:55,895 - INFO - Assigned parking slot 646 (Mid Zone) for predicted time 54.12 mins
+2025-11-11 00:14:55,906 - INFO - [DB_INSERT] Visitor data inserted with ID 691232a70b9145b81221aed8
+2025-11-11 00:14:55,906 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-11-11_at_00.14.37_e8991222.jpg: 3 people, Predicted 54.12 min, Slot 646
+2025-11-11 00:14:55,907 - INFO - 127.0.0.1 - - [11/Nov/2025 00:14:55] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:14:55,939 - INFO - 127.0.0.1 - - [11/Nov/2025 00:14:55] "GET /static/uploads/WhatsApp_Image_2025-11-11_at_00.14.37_e8991222.jpg HTTP/1.1" 200 -
+2025-11-11 00:14:55,941 - INFO - 127.0.0.1 - - [11/Nov/2025 00:14:55] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:14:55,959 - INFO - 127.0.0.1 - - [11/Nov/2025 00:14:55] "GET /static/uploads/annotated/WhatsApp_Image_2025-11-11_at_00.14.37_e8991222.jpg HTTP/1.1" 200 -
+2025-11-11 00:15:21,023 - INFO - 127.0.0.1 - - [11/Nov/2025 00:15:21] "GET / HTTP/1.1" 200 -
+2025-11-11 00:15:21,045 - INFO - 127.0.0.1 - - [11/Nov/2025 00:15:21] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:16:47,035 - INFO - [UPLOAD] Received image: indian-woman-posing-cute-stylish-outfit-camera-smiling_482257-1223511.jpg
+2025-11-11 00:16:47,440 - INFO - [YOLO] Detected 1 people in indian-woman-posing-cute-stylish-outfit-camera-smiling_482257-1223511.jpg
+2025-11-11 00:16:50,143 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from indian-woman-posing-cute-stylish-outfit-camera-smiling_482257-1223511.jpg
+2025-11-11 00:16:50,159 - INFO - Assigned parking slot 112 (Near Entrance) for predicted time 29.48 mins
+2025-11-11 00:16:50,169 - INFO - [DB_INSERT] Visitor data inserted with ID 6912331a0b9145b81221aedb
+2025-11-11 00:16:50,170 - INFO - [ANALYSIS] Image indian-woman-posing-cute-stylish-outfit-camera-smiling_482257-1223511.jpg: 1 people, Predicted 29.48 min, Slot 112
+2025-11-11 00:16:50,171 - INFO - 127.0.0.1 - - [11/Nov/2025 00:16:50] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:16:50,197 - INFO - 127.0.0.1 - - [11/Nov/2025 00:16:50] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:16:50,201 - INFO - 127.0.0.1 - - [11/Nov/2025 00:16:50] "GET /static/uploads/indian-woman-posing-cute-stylish-outfit-camera-smiling_482257-1223511.jpg HTTP/1.1" 200 -
+2025-11-11 00:16:50,243 - INFO - 127.0.0.1 - - [11/Nov/2025 00:16:50] "GET /static/uploads/annotated/indian-woman-posing-cute-stylish-outfit-camera-smiling_482257-1223511.jpg HTTP/1.1" 200 -
+2025-11-11 00:17:52,150 - INFO - 127.0.0.1 - - [11/Nov/2025 00:17:52] "GET / HTTP/1.1" 200 -
+2025-11-11 00:17:52,174 - INFO - 127.0.0.1 - - [11/Nov/2025 00:17:52] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:19:40,819 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-11-11_at_00.12.17_e1833705.jpg
+2025-11-11 00:19:41,181 - INFO - [YOLO] Detected 2 people in WhatsApp_Image_2025-11-11_at_00.12.17_e1833705.jpg
+2025-11-11 00:19:46,885 - INFO - [FACE_ANALYSIS] Analyzed 2 faces from WhatsApp_Image_2025-11-11_at_00.12.17_e1833705.jpg
+2025-11-11 00:19:46,910 - INFO - Assigned parking slot 556 (Mid Zone) for predicted time 39.98 mins
+2025-11-11 00:19:46,925 - INFO - [DB_INSERT] Visitor data inserted with ID 691233ca0b9145b81221aede
+2025-11-11 00:19:46,925 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-11-11_at_00.12.17_e1833705.jpg: 2 people, Predicted 39.98 min, Slot 556
+2025-11-11 00:19:46,926 - INFO - 127.0.0.1 - - [11/Nov/2025 00:19:46] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:19:46,959 - INFO - 127.0.0.1 - - [11/Nov/2025 00:19:46] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:19:46,963 - INFO - 127.0.0.1 - - [11/Nov/2025 00:19:46] "GET /static/uploads/WhatsApp_Image_2025-11-11_at_00.12.17_e1833705.jpg HTTP/1.1" 200 -
+2025-11-11 00:19:46,984 - INFO - 127.0.0.1 - - [11/Nov/2025 00:19:46] "GET /static/uploads/annotated/WhatsApp_Image_2025-11-11_at_00.12.17_e1833705.jpg HTTP/1.1" 200 -
+2025-11-11 00:20:23,685 - INFO - 127.0.0.1 - - [11/Nov/2025 00:20:23] "GET / HTTP/1.1" 200 -
+2025-11-11 00:20:23,716 - INFO - 127.0.0.1 - - [11/Nov/2025 00:20:23] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:20:41,231 - INFO - [UPLOAD] Received image: op2.jpg
+2025-11-11 00:20:41,504 - INFO - [YOLO] Detected 9 people in op2.jpg
+2025-11-11 00:20:53,532 - INFO - [FACE_ANALYSIS] Analyzed 9 faces from op2.jpg
+2025-11-11 00:20:53,545 - INFO - Assigned parking slot 840 (Far Zone) for predicted time 126.79 mins
+2025-11-11 00:20:53,555 - INFO - [DB_INSERT] Visitor data inserted with ID 6912340d0b9145b81221aee1
+2025-11-11 00:20:53,555 - INFO - [ANALYSIS] Image op2.jpg: 9 people, Predicted 126.79 min, Slot 840
+2025-11-11 00:20:53,556 - INFO - 127.0.0.1 - - [11/Nov/2025 00:20:53] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:20:53,582 - INFO - 127.0.0.1 - - [11/Nov/2025 00:20:53] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:20:53,584 - INFO - 127.0.0.1 - - [11/Nov/2025 00:20:53] "GET /static/uploads/op2.jpg HTTP/1.1" 200 -
+2025-11-11 00:20:53,602 - INFO - 127.0.0.1 - - [11/Nov/2025 00:20:53] "GET /static/uploads/annotated/op2.jpg HTTP/1.1" 200 -
+2025-11-11 00:21:21,133 - INFO - 127.0.0.1 - - [11/Nov/2025 00:21:21] "GET / HTTP/1.1" 200 -
+2025-11-11 00:21:21,159 - INFO - 127.0.0.1 - - [11/Nov/2025 00:21:21] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:28:04,555 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-11 00:28:08,248 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-11 00:28:08,248 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-11 00:28:08,251 - INFO -  * Restarting with stat
+2025-11-11 00:28:17,911 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-11 00:28:20,476 - WARNING -  * Debugger is active!
+2025-11-11 00:28:20,479 - INFO -  * Debugger PIN: 485-590-010
+2025-11-11 00:28:39,699 - INFO - 127.0.0.1 - - [11/Nov/2025 00:28:39] "GET / HTTP/1.1" 200 -
+2025-11-11 00:28:39,799 - INFO - 127.0.0.1 - - [11/Nov/2025 00:28:39] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-11-11 00:28:39,923 - INFO - 127.0.0.1 - - [11/Nov/2025 00:28:39] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-11-11 00:32:20,058 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-11 00:32:22,422 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-11 00:32:22,423 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-11 00:32:22,424 - INFO -  * Restarting with stat
+2025-11-11 00:32:34,024 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-11 00:32:36,707 - WARNING -  * Debugger is active!
+2025-11-11 00:32:36,709 - INFO -  * Debugger PIN: 485-590-010
+2025-11-11 00:33:03,841 - INFO - 127.0.0.1 - - [11/Nov/2025 00:33:03] "GET / HTTP/1.1" 200 -
+2025-11-11 00:33:04,002 - INFO - 127.0.0.1 - - [11/Nov/2025 00:33:04] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:33:04,128 - INFO - 127.0.0.1 - - [11/Nov/2025 00:33:04] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-11-11 00:33:59,488 - INFO - [UPLOAD] Received image: front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-11-11 00:34:00,081 - INFO - [YOLO] Detected 1 people in front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-11-11 00:34:11,784 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-11-11 00:34:11,943 - INFO - Assigned parking slot 49 (Near Entrance) for predicted time 25.24 mins
+2025-11-11 00:34:12,436 - INFO - [DB_INSERT] Visitor data inserted with ID 6912372cb97cab4a01452d26
+2025-11-11 00:34:12,437 - INFO - [ANALYSIS] Image front-view-smiling-asian-man-260nw-26454937871.jpg: 1 people, Predicted 25.24 min, Slot 49
+2025-11-11 00:34:12,489 - INFO - 127.0.0.1 - - [11/Nov/2025 00:34:12] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:34:12,669 - INFO - 127.0.0.1 - - [11/Nov/2025 00:34:12] "GET /static/uploads/front-view-smiling-asian-man-260nw-26454937871.jpg HTTP/1.1" 200 -
+2025-11-11 00:34:12,671 - INFO - 127.0.0.1 - - [11/Nov/2025 00:34:12] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:34:12,788 - INFO - 127.0.0.1 - - [11/Nov/2025 00:34:12] "GET /static/uploads/annotated/front-view-smiling-asian-man-260nw-26454937871.jpg HTTP/1.1" 200 -
+2025-11-11 00:35:13,484 - INFO - 127.0.0.1 - - [11/Nov/2025 00:35:13] "GET / HTTP/1.1" 200 -
+2025-11-11 00:35:13,517 - INFO - 127.0.0.1 - - [11/Nov/2025 00:35:13] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:35:30,790 - INFO - [UPLOAD] Received image: young-couple-driving-in-a-car1.jpg
+2025-11-11 00:35:31,462 - INFO - [YOLO] Detected 0 people in young-couple-driving-in-a-car1.jpg
+2025-11-11 00:35:33,572 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from young-couple-driving-in-a-car1.jpg
+2025-11-11 00:35:33,588 - INFO - Assigned parking slot 80 (Near Entrance) for predicted time 25.11 mins
+2025-11-11 00:35:33,619 - INFO - [DB_INSERT] Visitor data inserted with ID 6912377db97cab4a01452d29
+2025-11-11 00:35:33,619 - INFO - [ANALYSIS] Image young-couple-driving-in-a-car1.jpg: 0 people, Predicted 25.11 min, Slot 80
+2025-11-11 00:35:33,620 - INFO - 127.0.0.1 - - [11/Nov/2025 00:35:33] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:35:33,647 - INFO - 127.0.0.1 - - [11/Nov/2025 00:35:33] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:35:33,652 - INFO - 127.0.0.1 - - [11/Nov/2025 00:35:33] "GET /static/uploads/young-couple-driving-in-a-car1.jpg HTTP/1.1" 200 -
+2025-11-11 00:35:33,672 - INFO - 127.0.0.1 - - [11/Nov/2025 00:35:33] "GET /static/uploads/annotated/young-couple-driving-in-a-car1.jpg HTTP/1.1" 200 -
+2025-11-11 00:37:03,844 - INFO - [UPLOAD] Received image: family-in-car-together-taking-road-trip1.jpg
+2025-11-11 00:37:04,101 - INFO - [YOLO] Detected 4 people in family-in-car-together-taking-road-trip1.jpg
+2025-11-11 00:37:08,747 - INFO - [FACE_ANALYSIS] Analyzed 4 faces from family-in-car-together-taking-road-trip1.jpg
+2025-11-11 00:37:08,797 - INFO - Assigned parking slot 310 (Mid Zone) for predicted time 79.55 mins
+2025-11-11 00:37:08,831 - INFO - [DB_INSERT] Visitor data inserted with ID 691237dcb97cab4a01452d2b
+2025-11-11 00:37:08,831 - INFO - [ANALYSIS] Image family-in-car-together-taking-road-trip1.jpg: 4 people, Predicted 79.55 min, Slot 310
+2025-11-11 00:37:08,832 - INFO - 127.0.0.1 - - [11/Nov/2025 00:37:08] "POST /analyze HTTP/1.1" 200 -
+2025-11-11 00:37:08,859 - INFO - 127.0.0.1 - - [11/Nov/2025 00:37:08] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-11 00:37:08,864 - INFO - 127.0.0.1 - - [11/Nov/2025 00:37:08] "GET /static/uploads/family-in-car-together-taking-road-trip1.jpg HTTP/1.1" 200 -
+2025-11-11 00:37:08,886 - INFO - 127.0.0.1 - - [11/Nov/2025 00:37:08] "GET /static/uploads/annotated/family-in-car-together-taking-road-trip1.jpg HTTP/1.1" 200 -
+2025-11-25 10:14:41,208 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-25 10:14:49,728 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-25 10:14:49,728 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-25 10:14:49,730 - INFO -  * Restarting with stat
+2025-11-25 10:15:00,913 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-11-25 10:15:03,670 - WARNING -  * Debugger is active!
+2025-11-25 10:15:03,671 - INFO -  * Debugger PIN: 485-590-010
+2025-11-25 10:15:52,929 - INFO - 127.0.0.1 - - [25/Nov/2025 10:15:52] "GET / HTTP/1.1" 200 -
+2025-11-25 10:15:53,042 - INFO - 127.0.0.1 - - [25/Nov/2025 10:15:53] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-11-25 10:16:12,717 - INFO - 127.0.0.1 - - [25/Nov/2025 10:16:12] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-11-25 10:16:50,215 - INFO - [UPLOAD] Received image: teja_jpg1.jpg
+2025-11-25 10:16:50,679 - INFO - [YOLO] Detected 1 people in teja_jpg1.jpg
+2025-11-25 10:17:06,704 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from teja_jpg1.jpg
+2025-11-25 10:17:06,825 - INFO - Assigned parking slot 64 (Near Entrance) for predicted time 29.11 mins
+2025-11-25 10:17:07,047 - INFO - [DB_INSERT] Visitor data inserted with ID 692534caae666b5dd4a7fdbe
+2025-11-25 10:17:07,048 - INFO - [ANALYSIS] Image teja_jpg1.jpg: 1 people, Predicted 29.11 min, Slot 64
+2025-11-25 10:17:07,315 - INFO - 127.0.0.1 - - [25/Nov/2025 10:17:07] "POST /analyze HTTP/1.1" 200 -
+2025-11-25 10:17:07,414 - INFO - 127.0.0.1 - - [25/Nov/2025 10:17:07] "GET /static/uploads/teja_jpg1.jpg HTTP/1.1" 200 -
+2025-11-25 10:17:07,417 - INFO - 127.0.0.1 - - [25/Nov/2025 10:17:07] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:17:07,433 - INFO - 127.0.0.1 - - [25/Nov/2025 10:17:07] "GET /static/uploads/annotated/teja_jpg1.jpg HTTP/1.1" 200 -
+2025-11-25 10:17:38,711 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-11-11_at_00.06.36_256fbb05.jpg
+2025-11-25 10:17:39,343 - INFO - [YOLO] Detected 2 people in WhatsApp_Image_2025-11-11_at_00.06.36_256fbb05.jpg
+2025-11-25 10:17:43,386 - INFO - [FACE_ANALYSIS] Analyzed 2 faces from WhatsApp_Image_2025-11-11_at_00.06.36_256fbb05.jpg
+2025-11-25 10:17:43,399 - INFO - Assigned parking slot 531 (Mid Zone) for predicted time 44.67 mins
+2025-11-25 10:17:43,409 - INFO - [DB_INSERT] Visitor data inserted with ID 692534efae666b5dd4a7fdc0
+2025-11-25 10:17:43,410 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-11-11_at_00.06.36_256fbb05.jpg: 2 people, Predicted 44.67 min, Slot 531
+2025-11-25 10:17:43,410 - INFO - 127.0.0.1 - - [25/Nov/2025 10:17:43] "POST /analyze HTTP/1.1" 200 -
+2025-11-25 10:17:43,423 - INFO - 127.0.0.1 - - [25/Nov/2025 10:17:43] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:17:43,426 - INFO - 127.0.0.1 - - [25/Nov/2025 10:17:43] "GET /static/uploads/WhatsApp_Image_2025-11-11_at_00.06.36_256fbb05.jpg HTTP/1.1" 200 -
+2025-11-25 10:17:43,445 - INFO - 127.0.0.1 - - [25/Nov/2025 10:17:43] "GET /static/uploads/annotated/WhatsApp_Image_2025-11-11_at_00.06.36_256fbb05.jpg HTTP/1.1" 200 -
+2025-11-25 10:18:10,634 - INFO - 127.0.0.1 - - [25/Nov/2025 10:18:10] "GET / HTTP/1.1" 200 -
+2025-11-25 10:18:10,645 - INFO - 127.0.0.1 - - [25/Nov/2025 10:18:10] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:18:27,383 - INFO - [UPLOAD] Received image: op2.jpg
+2025-11-25 10:18:27,572 - INFO - [YOLO] Detected 9 people in op2.jpg
+2025-11-25 10:18:38,916 - INFO - [FACE_ANALYSIS] Analyzed 9 faces from op2.jpg
+2025-11-25 10:18:38,930 - INFO - Assigned parking slot 733 (Far Zone) for predicted time 126.79 mins
+2025-11-25 10:18:38,940 - INFO - [DB_INSERT] Visitor data inserted with ID 69253526ae666b5dd4a7fdc3
+2025-11-25 10:18:38,941 - INFO - [ANALYSIS] Image op2.jpg: 9 people, Predicted 126.79 min, Slot 733
+2025-11-25 10:18:38,942 - INFO - 127.0.0.1 - - [25/Nov/2025 10:18:38] "POST /analyze HTTP/1.1" 200 -
+2025-11-25 10:18:38,958 - INFO - 127.0.0.1 - - [25/Nov/2025 10:18:38] "GET /static/uploads/op2.jpg HTTP/1.1" 200 -
+2025-11-25 10:18:38,959 - INFO - 127.0.0.1 - - [25/Nov/2025 10:18:38] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:18:38,989 - INFO - 127.0.0.1 - - [25/Nov/2025 10:18:38] "GET /static/uploads/annotated/op2.jpg HTTP/1.1" 200 -
+2025-11-25 10:20:05,943 - INFO - 127.0.0.1 - - [25/Nov/2025 10:20:05] "GET / HTTP/1.1" 200 -
+2025-11-25 10:20:05,956 - INFO - 127.0.0.1 - - [25/Nov/2025 10:20:05] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:20:23,676 - INFO - [UPLOAD] Received image: op1.jpeg
+2025-11-25 10:20:23,901 - INFO - [YOLO] Detected 4 people in op1.jpeg
+2025-11-25 10:20:28,395 - INFO - [FACE_ANALYSIS] Analyzed 4 faces from op1.jpeg
+2025-11-25 10:20:28,406 - INFO - Assigned parking slot 227 (Mid Zone) for predicted time 77.34 mins
+2025-11-25 10:20:28,415 - INFO - [DB_INSERT] Visitor data inserted with ID 69253594ae666b5dd4a7fdc6
+2025-11-25 10:20:28,415 - INFO - [ANALYSIS] Image op1.jpeg: 4 people, Predicted 77.34 min, Slot 227
+2025-11-25 10:20:28,416 - INFO - 127.0.0.1 - - [25/Nov/2025 10:20:28] "POST /analyze HTTP/1.1" 200 -
+2025-11-25 10:20:28,429 - INFO - 127.0.0.1 - - [25/Nov/2025 10:20:28] "GET /static/uploads/op1.jpeg HTTP/1.1" 200 -
+2025-11-25 10:20:28,429 - INFO - 127.0.0.1 - - [25/Nov/2025 10:20:28] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:20:28,446 - INFO - 127.0.0.1 - - [25/Nov/2025 10:20:28] "GET /static/uploads/annotated/op1.jpeg HTTP/1.1" 200 -
+2025-11-25 10:21:17,566 - INFO - 127.0.0.1 - - [25/Nov/2025 10:21:17] "GET / HTTP/1.1" 200 -
+2025-11-25 10:21:17,578 - INFO - 127.0.0.1 - - [25/Nov/2025 10:21:17] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:21:28,416 - INFO - [UPLOAD] Received image: op2.jpg
+2025-11-25 10:21:28,552 - INFO - [YOLO] Detected 9 people in op2.jpg
+2025-11-25 10:21:32,592 - INFO - [UPLOAD] Received image: op2.jpg
+2025-11-25 10:21:33,105 - INFO - [YOLO] Detected 9 people in op2.jpg
+2025-11-25 10:21:40,894 - INFO - [UPLOAD] Received image: op2.jpg
+2025-11-25 10:21:41,682 - INFO - [YOLO] Detected 9 people in op2.jpg
+2025-11-25 10:21:51,203 - INFO - [FACE_ANALYSIS] Analyzed 9 faces from op2.jpg
+2025-11-25 10:21:51,275 - INFO - Assigned parking slot 922 (Far Zone) for predicted time 126.79 mins
+2025-11-25 10:21:51,311 - INFO - [DB_INSERT] Visitor data inserted with ID 692535e7ae666b5dd4a7fdc9
+2025-11-25 10:21:51,313 - INFO - [ANALYSIS] Image op2.jpg: 9 people, Predicted 126.79 min, Slot 922
+2025-11-25 10:21:51,314 - INFO - 127.0.0.1 - - [25/Nov/2025 10:21:51] "POST /analyze HTTP/1.1" 200 -
+2025-11-25 10:21:59,224 - INFO - [FACE_ANALYSIS] Analyzed 9 faces from op2.jpg
+2025-11-25 10:21:59,272 - INFO - Assigned parking slot 703 (Far Zone) for predicted time 126.79 mins
+2025-11-25 10:21:59,349 - INFO - [DB_INSERT] Visitor data inserted with ID 692535efae666b5dd4a7fdcb
+2025-11-25 10:21:59,350 - INFO - [ANALYSIS] Image op2.jpg: 9 people, Predicted 126.79 min, Slot 703
+2025-11-25 10:21:59,351 - INFO - 127.0.0.1 - - [25/Nov/2025 10:21:59] "POST /analyze HTTP/1.1" 200 -
+2025-11-25 10:22:03,919 - INFO - [FACE_ANALYSIS] Analyzed 9 faces from op2.jpg
+2025-11-25 10:22:03,933 - INFO - Assigned parking slot 912 (Far Zone) for predicted time 126.79 mins
+2025-11-25 10:22:03,964 - INFO - [DB_INSERT] Visitor data inserted with ID 692535f3ae666b5dd4a7fdcd
+2025-11-25 10:22:03,965 - INFO - [ANALYSIS] Image op2.jpg: 9 people, Predicted 126.79 min, Slot 912
+2025-11-25 10:22:03,966 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:03] "POST /analyze HTTP/1.1" 200 -
+2025-11-25 10:22:03,984 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:03] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:22:03,987 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:03] "GET /static/uploads/op2.jpg HTTP/1.1" 200 -
+2025-11-25 10:22:04,002 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:04] "GET /static/uploads/annotated/op2.jpg HTTP/1.1" 200 -
+2025-11-25 10:22:13,398 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:13] "GET / HTTP/1.1" 200 -
+2025-11-25 10:22:13,414 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:13] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:22:46,929 - INFO - [UPLOAD] Received image: front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-11-25 10:22:47,133 - INFO - [YOLO] Detected 1 people in front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-11-25 10:22:47,896 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-11-25 10:22:47,906 - INFO - Assigned parking slot 159 (Near Entrance) for predicted time 25.24 mins
+2025-11-25 10:22:47,913 - INFO - [DB_INSERT] Visitor data inserted with ID 6925361fae666b5dd4a7fdd0
+2025-11-25 10:22:47,913 - INFO - [ANALYSIS] Image front-view-smiling-asian-man-260nw-26454937871.jpg: 1 people, Predicted 25.24 min, Slot 159
+2025-11-25 10:22:47,913 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:47] "POST /analyze HTTP/1.1" 200 -
+2025-11-25 10:22:47,923 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:47] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:22:47,973 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:47] "GET /static/uploads/front-view-smiling-asian-man-260nw-26454937871.jpg HTTP/1.1" 200 -
+2025-11-25 10:22:47,985 - INFO - 127.0.0.1 - - [25/Nov/2025 10:22:47] "GET /static/uploads/annotated/front-view-smiling-asian-man-260nw-26454937871.jpg HTTP/1.1" 200 -
+2025-11-25 10:26:02,289 - INFO - [UPLOAD] Received image: front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-11-25 10:26:02,452 - INFO - [YOLO] Detected 1 people in front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-11-25 10:26:03,162 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-11-25 10:26:03,173 - INFO - Assigned parking slot 77 (Near Entrance) for predicted time 25.24 mins
+2025-11-25 10:26:03,203 - INFO - [DB_INSERT] Visitor data inserted with ID 692536e3ae666b5dd4a7fdd2
+2025-11-25 10:26:03,203 - INFO - [ANALYSIS] Image front-view-smiling-asian-man-260nw-26454937871.jpg: 1 people, Predicted 25.24 min, Slot 77
+2025-11-25 10:26:03,204 - INFO - 127.0.0.1 - - [25/Nov/2025 10:26:03] "POST /analyze HTTP/1.1" 200 -
+2025-11-25 10:26:03,247 - INFO - 127.0.0.1 - - [25/Nov/2025 10:26:03] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-11-25 10:26:03,249 - INFO - 127.0.0.1 - - [25/Nov/2025 10:26:03] "GET /static/uploads/front-view-smiling-asian-man-260nw-26454937871.jpg HTTP/1.1" 200 -
+2025-11-25 10:26:03,262 - INFO - 127.0.0.1 - - [25/Nov/2025 10:26:03] "GET /static/uploads/annotated/front-view-smiling-asian-man-260nw-26454937871.jpg HTTP/1.1" 200 -
+2025-12-02 10:06:26,180 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-02 10:06:37,988 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-02 10:06:37,989 - INFO - [33mPress CTRL+C to quit[0m
+2025-12-02 10:06:37,991 - INFO -  * Restarting with stat
+2025-12-02 10:06:47,819 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-02 10:06:50,584 - WARNING -  * Debugger is active!
+2025-12-02 10:06:50,586 - INFO -  * Debugger PIN: 485-590-010
+2025-12-02 10:07:04,017 - INFO - 127.0.0.1 - - [02/Dec/2025 10:07:04] "GET / HTTP/1.1" 200 -
+2025-12-02 10:07:04,159 - INFO - 127.0.0.1 - - [02/Dec/2025 10:07:04] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-12-02 10:07:04,543 - INFO - 127.0.0.1 - - [02/Dec/2025 10:07:04] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-02 10:07:45,896 - INFO - [UPLOAD] Received image: front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-12-02 10:07:46,488 - INFO - [YOLO] Detected 1 people in front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-12-02 10:08:02,144 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-12-02 10:08:02,279 - INFO - Assigned parking slot 121 (Near Entrance) for predicted time 25.24 mins
+2025-12-02 10:08:02,448 - INFO - [DB_INSERT] Visitor data inserted with ID 692e6d2a8b23ea2279f3828d
+2025-12-02 10:08:02,449 - INFO - [ANALYSIS] Image front-view-smiling-asian-man-260nw-26454937871.jpg: 1 people, Predicted 25.24 min, Slot 121
+2025-12-02 10:08:02,681 - INFO - 127.0.0.1 - - [02/Dec/2025 10:08:02] "POST /analyze HTTP/1.1" 200 -
+2025-12-02 10:08:08,961 - INFO - 127.0.0.1 - - [02/Dec/2025 10:08:08] "GET / HTTP/1.1" 200 -
+2025-12-02 10:08:08,991 - INFO - 127.0.0.1 - - [02/Dec/2025 10:08:08] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:08:18,865 - INFO - [UPLOAD] Received image: front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-12-02 10:08:19,477 - INFO - [YOLO] Detected 1 people in front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-12-02 10:08:20,534 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from front-view-smiling-asian-man-260nw-26454937871.jpg
+2025-12-02 10:08:20,549 - INFO - Assigned parking slot 174 (Near Entrance) for predicted time 25.24 mins
+2025-12-02 10:08:20,581 - INFO - [DB_INSERT] Visitor data inserted with ID 692e6d3c8b23ea2279f38290
+2025-12-02 10:08:20,585 - INFO - [ANALYSIS] Image front-view-smiling-asian-man-260nw-26454937871.jpg: 1 people, Predicted 25.24 min, Slot 174
+2025-12-02 10:08:20,587 - INFO - 127.0.0.1 - - [02/Dec/2025 10:08:20] "POST /analyze HTTP/1.1" 200 -
+2025-12-02 10:08:20,601 - INFO - 127.0.0.1 - - [02/Dec/2025 10:08:20] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:08:20,614 - INFO - 127.0.0.1 - - [02/Dec/2025 10:08:20] "GET /static/uploads/front-view-smiling-asian-man-260nw-26454937871.jpg HTTP/1.1" 200 -
+2025-12-02 10:08:20,650 - INFO - 127.0.0.1 - - [02/Dec/2025 10:08:20] "GET /static/uploads/annotated/front-view-smiling-asian-man-260nw-26454937871.jpg HTTP/1.1" 200 -
+2025-12-02 10:15:03,758 - INFO - [UPLOAD] Received image: group-happy-friends-on-car-260nw-6577987121.jpg
+2025-12-02 10:15:04,039 - INFO - [YOLO] Detected 4 people in group-happy-friends-on-car-260nw-6577987121.jpg
+2025-12-02 10:15:08,974 - INFO - [FACE_ANALYSIS] Analyzed 4 faces from group-happy-friends-on-car-260nw-6577987121.jpg
+2025-12-02 10:15:08,992 - INFO - Assigned parking slot 202 (Mid Zone) for predicted time 78.9 mins
+2025-12-02 10:15:09,042 - INFO - [DB_INSERT] Visitor data inserted with ID 692e6ed48b23ea2279f38292
+2025-12-02 10:15:09,042 - INFO - [ANALYSIS] Image group-happy-friends-on-car-260nw-6577987121.jpg: 4 people, Predicted 78.9 min, Slot 202
+2025-12-02 10:15:09,044 - INFO - 127.0.0.1 - - [02/Dec/2025 10:15:09] "POST /analyze HTTP/1.1" 200 -
+2025-12-02 10:15:09,060 - INFO - 127.0.0.1 - - [02/Dec/2025 10:15:09] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:15:09,064 - INFO - 127.0.0.1 - - [02/Dec/2025 10:15:09] "GET /static/uploads/group-happy-friends-on-car-260nw-6577987121.jpg HTTP/1.1" 200 -
+2025-12-02 10:15:09,086 - INFO - 127.0.0.1 - - [02/Dec/2025 10:15:09] "GET /static/uploads/annotated/group-happy-friends-on-car-260nw-6577987121.jpg HTTP/1.1" 200 -
+2025-12-02 10:18:50,914 - INFO - [UPLOAD] Received image: 7922121.jpg
+2025-12-02 10:18:51,195 - INFO - [YOLO] Detected 1 people in 7922121.jpg
+2025-12-02 10:18:53,190 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from 7922121.jpg
+2025-12-02 10:18:53,262 - INFO - Assigned parking slot 192 (Near Entrance) for predicted time 25.43 mins
+2025-12-02 10:18:53,282 - INFO - [DB_INSERT] Visitor data inserted with ID 692e6fb58b23ea2279f38294
+2025-12-02 10:18:53,285 - INFO - [ANALYSIS] Image 7922121.jpg: 1 people, Predicted 25.43 min, Slot 192
+2025-12-02 10:18:53,287 - INFO - 127.0.0.1 - - [02/Dec/2025 10:18:53] "POST /analyze HTTP/1.1" 200 -
+2025-12-02 10:18:53,307 - INFO - 127.0.0.1 - - [02/Dec/2025 10:18:53] "GET /static/uploads/7922121.jpg HTTP/1.1" 200 -
+2025-12-02 10:18:53,312 - INFO - 127.0.0.1 - - [02/Dec/2025 10:18:53] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:18:53,330 - INFO - 127.0.0.1 - - [02/Dec/2025 10:18:53] "GET /static/uploads/annotated/7922121.jpg HTTP/1.1" 200 -
+2025-12-02 10:21:30,592 - INFO - [UPLOAD] Received image: car-travel-concept-people-in-car-rise-up-hands-road-trip-T677T71.jpg
+2025-12-02 10:21:30,904 - INFO - [YOLO] Detected 3 people in car-travel-concept-people-in-car-rise-up-hands-road-trip-T677T71.jpg
+2025-12-02 10:21:35,730 - INFO - [FACE_ANALYSIS] Analyzed 3 faces from car-travel-concept-people-in-car-rise-up-hands-road-trip-T677T71.jpg
+2025-12-02 10:21:35,793 - INFO - Assigned parking slot 327 (Mid Zone) for predicted time 54.09 mins
+2025-12-02 10:21:35,809 - INFO - [DB_INSERT] Visitor data inserted with ID 692e70578b23ea2279f38296
+2025-12-02 10:21:35,809 - INFO - [ANALYSIS] Image car-travel-concept-people-in-car-rise-up-hands-road-trip-T677T71.jpg: 3 people, Predicted 54.09 min, Slot 327
+2025-12-02 10:21:35,811 - INFO - 127.0.0.1 - - [02/Dec/2025 10:21:35] "POST /analyze HTTP/1.1" 200 -
+2025-12-02 10:21:35,841 - INFO - 127.0.0.1 - - [02/Dec/2025 10:21:35] "GET /static/uploads/car-travel-concept-people-in-car-rise-up-hands-road-trip-T677T71.jpg HTTP/1.1" 200 -
+2025-12-02 10:21:35,849 - INFO - 127.0.0.1 - - [02/Dec/2025 10:21:35] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:21:35,886 - INFO - 127.0.0.1 - - [02/Dec/2025 10:21:35] "GET /static/uploads/annotated/car-travel-concept-people-in-car-rise-up-hands-road-trip-T677T71.jpg HTTP/1.1" 200 -
+2025-12-02 10:23:24,711 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg
+2025-12-02 10:23:24,960 - INFO - [YOLO] Detected 2 people in WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg
+2025-12-02 10:23:26,875 - INFO - [FACE_ANALYSIS] Analyzed 2 faces from WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg
+2025-12-02 10:23:26,936 - INFO - Assigned parking slot 231 (Mid Zone) for predicted time 42.11 mins
+2025-12-02 10:23:26,954 - INFO - [DB_INSERT] Visitor data inserted with ID 692e70c68b23ea2279f38298
+2025-12-02 10:23:26,955 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg: 2 people, Predicted 42.11 min, Slot 231
+2025-12-02 10:23:26,957 - INFO - 127.0.0.1 - - [02/Dec/2025 10:23:26] "POST /analyze HTTP/1.1" 200 -
+2025-12-02 10:23:26,977 - INFO - 127.0.0.1 - - [02/Dec/2025 10:23:26] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:23:26,987 - INFO - 127.0.0.1 - - [02/Dec/2025 10:23:26] "GET /static/uploads/WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg HTTP/1.1" 200 -
+2025-12-02 10:23:27,011 - INFO - 127.0.0.1 - - [02/Dec/2025 10:23:27] "GET /static/uploads/annotated/WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg HTTP/1.1" 200 -
+2025-12-02 10:25:54,442 - INFO - 127.0.0.1 - - [02/Dec/2025 10:25:54] "GET / HTTP/1.1" 200 -
+2025-12-02 10:25:54,458 - INFO - 127.0.0.1 - - [02/Dec/2025 10:25:54] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:35:13,997 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg
+2025-12-02 10:35:14,208 - INFO - [YOLO] Detected 2 people in WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg
+2025-12-02 10:35:16,064 - INFO - [FACE_ANALYSIS] Analyzed 2 faces from WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg
+2025-12-02 10:35:16,135 - INFO - Assigned parking slot 455 (Mid Zone) for predicted time 42.11 mins
+2025-12-02 10:35:16,150 - INFO - [DB_INSERT] Visitor data inserted with ID 692e738c8b23ea2279f3829b
+2025-12-02 10:35:16,151 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg: 2 people, Predicted 42.11 min, Slot 455
+2025-12-02 10:35:16,153 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:16] "POST /analyze HTTP/1.1" 200 -
+2025-12-02 10:35:16,178 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:16] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:35:16,182 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:16] "GET /static/uploads/WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg HTTP/1.1" 200 -
+2025-12-02 10:35:16,210 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:16] "GET /static/uploads/annotated/WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg HTTP/1.1" 200 -
+2025-12-02 10:35:31,295 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:31] "GET / HTTP/1.1" 200 -
+2025-12-02 10:35:31,311 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:31] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:35:38,804 - INFO - [UPLOAD] Received image: WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg
+2025-12-02 10:35:39,019 - INFO - [YOLO] Detected 2 people in WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg
+2025-12-02 10:35:41,121 - INFO - [FACE_ANALYSIS] Analyzed 2 faces from WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg
+2025-12-02 10:35:41,139 - INFO - Assigned parking slot 559 (Mid Zone) for predicted time 42.11 mins
+2025-12-02 10:35:41,153 - INFO - [DB_INSERT] Visitor data inserted with ID 692e73a58b23ea2279f3829e
+2025-12-02 10:35:41,154 - INFO - [ANALYSIS] Image WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg: 2 people, Predicted 42.11 min, Slot 559
+2025-12-02 10:35:41,155 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:41] "POST /analyze HTTP/1.1" 200 -
+2025-12-02 10:35:41,169 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:41] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-02 10:35:41,172 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:41] "GET /static/uploads/WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg HTTP/1.1" 200 -
+2025-12-02 10:35:41,194 - INFO - 127.0.0.1 - - [02/Dec/2025 10:35:41] "GET /static/uploads/annotated/WhatsApp_Image_2025-12-02_at_10.22.57_8c182ed5.jpg HTTP/1.1" 200 -
+2025-12-30 13:03:45,219 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-30 13:03:54,289 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-30 13:03:54,289 - INFO - [33mPress CTRL+C to quit[0m
+2025-12-30 13:03:54,292 - INFO -  * Restarting with stat
+2025-12-30 13:04:05,431 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2025-12-30 13:04:07,986 - WARNING -  * Debugger is active!
+2025-12-30 13:04:08,035 - INFO -  * Debugger PIN: 485-590-010
+2025-12-30 13:04:31,450 - INFO - 127.0.0.1 - - [30/Dec/2025 13:04:31] "GET / HTTP/1.1" 200 -
+2025-12-30 13:04:31,576 - INFO - 127.0.0.1 - - [30/Dec/2025 13:04:31] "GET /static/css/styles.css HTTP/1.1" 200 -
+2025-12-30 13:04:32,093 - INFO - 127.0.0.1 - - [30/Dec/2025 13:04:32] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-30 13:06:47,026 - INFO - 127.0.0.1 - - [30/Dec/2025 13:06:47] "GET / HTTP/1.1" 200 -
+2025-12-30 13:06:47,104 - INFO - 127.0.0.1 - - [30/Dec/2025 13:06:47] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-30 13:06:53,280 - INFO - [UPLOAD] Received image: smartmall_ai.jpg
+2025-12-30 13:06:53,399 - INFO - [UPLOAD] Received image: smartmall_ai.jpg
+2025-12-30 13:06:53,780 - INFO - [YOLO] Detected 1 people in smartmall_ai.jpg
+2025-12-30 13:06:54,019 - INFO - [YOLO] Detected 1 people in smartmall_ai.jpg
+2025-12-30 13:07:43,739 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from smartmall_ai.jpg
+2025-12-30 13:07:43,754 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from smartmall_ai.jpg
+2025-12-30 13:07:43,990 - INFO - Assigned parking slot 38 (Near Entrance) for predicted time 25.43 mins
+2025-12-30 13:07:44,000 - INFO - Assigned parking slot 200 (Near Entrance) for predicted time 25.43 mins
+2025-12-30 13:07:44,375 - INFO - [DB_INSERT] Visitor data inserted with ID 695381484b2ac75ab523c124
+2025-12-30 13:07:44,376 - INFO - [DB_INSERT] Visitor data inserted with ID 695381484b2ac75ab523c123
+2025-12-30 13:07:44,377 - INFO - [ANALYSIS] Image smartmall_ai.jpg: 1 people, Predicted 25.43 min, Slot 38
+2025-12-30 13:07:44,387 - INFO - [ANALYSIS] Image smartmall_ai.jpg: 1 people, Predicted 25.43 min, Slot 200
+2025-12-30 13:07:44,923 - INFO - 127.0.0.1 - - [30/Dec/2025 13:07:44] "POST /analyze HTTP/1.1" 200 -
+2025-12-30 13:07:44,924 - INFO - 127.0.0.1 - - [30/Dec/2025 13:07:44] "POST /analyze HTTP/1.1" 200 -
+2025-12-30 13:07:45,557 - INFO - 127.0.0.1 - - [30/Dec/2025 13:07:45] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-30 13:07:45,558 - INFO - 127.0.0.1 - - [30/Dec/2025 13:07:45] "GET /static/uploads/smartmall_ai.jpg HTTP/1.1" 200 -
+2025-12-30 13:07:45,816 - INFO - 127.0.0.1 - - [30/Dec/2025 13:07:45] "GET /static/uploads/annotated/smartmall_ai.jpg HTTP/1.1" 200 -
+2025-12-30 13:31:20,106 - INFO - [UPLOAD] Received image: smartmall_ai.jpg
+2025-12-30 13:31:20,888 - INFO - [YOLO] Detected 1 people in smartmall_ai.jpg
+2025-12-30 13:31:30,518 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from smartmall_ai.jpg
+2025-12-30 13:31:30,601 - INFO - Assigned parking slot 90 (Near Entrance) for predicted time 25.43 mins
+2025-12-30 13:31:30,699 - INFO - [DB_INSERT] Visitor data inserted with ID 695386da4b2ac75ab523c126
+2025-12-30 13:31:30,700 - INFO - [ANALYSIS] Image smartmall_ai.jpg: 1 people, Predicted 25.43 min, Slot 90
+2025-12-30 13:31:30,717 - INFO - 127.0.0.1 - - [30/Dec/2025 13:31:30] "POST /analyze HTTP/1.1" 200 -
+2025-12-30 13:31:30,794 - INFO - 127.0.0.1 - - [30/Dec/2025 13:31:30] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-30 13:31:30,798 - INFO - 127.0.0.1 - - [30/Dec/2025 13:31:30] "GET /static/uploads/smartmall_ai.jpg HTTP/1.1" 200 -
+2025-12-30 13:31:30,820 - INFO - 127.0.0.1 - - [30/Dec/2025 13:31:30] "GET /static/uploads/annotated/smartmall_ai.jpg HTTP/1.1" 200 -
+2025-12-30 13:42:57,000 - INFO - 127.0.0.1 - - [30/Dec/2025 13:42:56] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-30 13:43:18,118 - INFO - [UPLOAD] Received image: smartmall_ai.jpg
+2025-12-30 13:43:18,886 - INFO - [YOLO] Detected 1 people in smartmall_ai.jpg
+2025-12-30 13:43:29,436 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from smartmall_ai.jpg
+2025-12-30 13:43:29,526 - INFO - Assigned parking slot 170 (Near Entrance) for predicted time 25.43 mins
+2025-12-30 13:43:29,630 - INFO - [DB_INSERT] Visitor data inserted with ID 695389a94b2ac75ab523c128
+2025-12-30 13:43:29,631 - INFO - [ANALYSIS] Image smartmall_ai.jpg: 1 people, Predicted 25.43 min, Slot 170
+2025-12-30 13:43:29,645 - INFO - 127.0.0.1 - - [30/Dec/2025 13:43:29] "POST /analyze HTTP/1.1" 200 -
+2025-12-30 13:43:29,717 - INFO - 127.0.0.1 - - [30/Dec/2025 13:43:29] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2025-12-30 13:43:29,723 - INFO - 127.0.0.1 - - [30/Dec/2025 13:43:29] "GET /static/uploads/smartmall_ai.jpg HTTP/1.1" 200 -
+2025-12-30 13:43:29,725 - INFO - 127.0.0.1 - - [30/Dec/2025 13:43:29] "GET /static/uploads/annotated/smartmall_ai.jpg HTTP/1.1" 200 -
+2026-01-07 12:00:43,090 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2026-01-07 12:00:55,687 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-01-07 12:00:55,687 - INFO - [33mPress CTRL+C to quit[0m
+2026-01-07 12:00:55,690 - INFO -  * Restarting with stat
+2026-01-07 12:01:12,623 - WARNING - From C:\SmartMallAI\.venv\lib\site-packages\tf_keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+2026-01-07 12:01:17,905 - WARNING -  * Debugger is active!
+2026-01-07 12:01:17,908 - INFO -  * Debugger PIN: 485-590-010
+2026-01-07 12:01:18,775 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:18] "GET / HTTP/1.1" 200 -
+2026-01-07 12:01:18,779 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:18] "GET / HTTP/1.1" 200 -
+2026-01-07 12:01:18,961 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:18] "GET /static/css/styles.css HTTP/1.1" 200 -
+2026-01-07 12:01:18,963 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:18] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-01-07 12:01:19,219 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:19] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-01-07 12:01:19,301 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:19] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-01-07 12:01:34,119 - INFO - [UPLOAD] Received image: smartmall_ai.jpg
+2026-01-07 12:01:34,831 - INFO - [YOLO] Detected 1 people in smartmall_ai.jpg
+2026-01-07 12:01:43,611 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from smartmall_ai.jpg
+2026-01-07 12:01:43,656 - INFO - Assigned parking slot 152 (Near Entrance) for predicted time 25.43 mins
+2026-01-07 12:01:43,849 - INFO - [DB_INSERT] Visitor data inserted with ID 695dfdcfc63f8bb757cde40b
+2026-01-07 12:01:43,849 - INFO - [ANALYSIS] Image smartmall_ai.jpg: 1 people, Predicted 25.43 min, Slot 152
+2026-01-07 12:01:43,920 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:43] "POST /analyze HTTP/1.1" 200 -
+2026-01-07 12:01:43,947 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:43] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-01-07 12:01:43,951 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:43] "GET /static/uploads/smartmall_ai.jpg HTTP/1.1" 200 -
+2026-01-07 12:01:43,967 - INFO - 127.0.0.1 - - [07/Jan/2026 12:01:43] "GET /static/uploads/annotated/smartmall_ai.jpg HTTP/1.1" 200 -
+2026-01-07 12:09:38,231 - INFO - [UPLOAD] Received image: smartmall_ai.jpg
+2026-01-07 12:09:39,176 - INFO - [YOLO] Detected 1 people in smartmall_ai.jpg
+2026-01-07 12:09:51,828 - INFO - [FACE_ANALYSIS] Analyzed 1 faces from smartmall_ai.jpg
+2026-01-07 12:09:51,905 - INFO - Assigned parking slot 30 (Near Entrance) for predicted time 25.43 mins
+2026-01-07 12:09:51,994 - INFO - [DB_INSERT] Visitor data inserted with ID 695dffb7c63f8bb757cde40d
+2026-01-07 12:09:51,995 - INFO - [ANALYSIS] Image smartmall_ai.jpg: 1 people, Predicted 25.43 min, Slot 30
+2026-01-07 12:09:52,002 - INFO - 127.0.0.1 - - [07/Jan/2026 12:09:52] "POST /analyze HTTP/1.1" 200 -
+2026-01-07 12:09:52,054 - INFO - 127.0.0.1 - - [07/Jan/2026 12:09:52] "[36mGET /static/css/styles.css HTTP/1.1[0m" 304 -
+2026-01-07 12:09:52,061 - INFO - 127.0.0.1 - - [07/Jan/2026 12:09:52] "GET /static/uploads/smartmall_ai.jpg HTTP/1.1" 200 -
+2026-01-07 12:09:52,083 - INFO - 127.0.0.1 - - [07/Jan/2026 12:09:52] "GET /static/uploads/annotated/smartmall_ai.jpg HTTP/1.1" 200 -

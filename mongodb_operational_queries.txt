@@ -1,0 +1,516 @@
+// ============================================
+// SmartMallAI Parking System - Operational Queries
+// Useful queries for daily operations
+// ============================================
+
+use SmartMallAI
+
+// ============================================
+// QUERY 1: Find Available Slots by Zone
+// ============================================
+db.parking_slots.find({
+    zone_id: "ZONE001",
+    status: "available",
+    is_reserved: false
+}).sort({ slot_number: 1 }).limit(10)
+
+// ============================================
+// QUERY 2: Find All Available Slots
+// ============================================
+db.parking_slots.find({ status: "available" }).count()
+
+// ============================================
+// QUERY 3: Find Occupied Slots
+// ============================================
+db.parking_slots.find({ status: "occupied" })
+
+// ============================================
+// QUERY 4: Find Active Transactions
+// ============================================
+db.parking_transactions.find({ status: "active" })
+
+// ============================================
+// QUERY 5: Find Visitors by Predicted Time Range
+// ============================================
+db.visitors.find({ 
+    predicted_shopping_time: { $gt: 60 } 
+})
+
+// ============================================
+// QUERY 6: Find Visitors by Emotion
+// ============================================
+db.visitors.find({
+    "people.emotion": "happy"
+})
+
+// ============================================
+// QUERY 7: Find Active Visitors
+// ============================================
+db.visitors.find({ status: "active" })
+
+// ============================================
+// QUERY 8: Get Zone Statistics
+// ============================================
+db.parking_zones.aggregate([
+    {
+        $lookup: {
+            from: "parking_slots",
+            localField: "zone_id",
+            foreignField: "zone_id",
+            as: "slots"
+        }
+    },
+    {
+        $project: {
+            zone_name: 1,
+            total_slots: 1,
+            available_slots: 1,
+            occupied_slots: {
+                $size: {
+                    $filter: {
+                        input: "$slots",
+                        as: "slot",
+                        cond: { $eq: ["$$slot.status", "occupied"] }
+                    }
+                }
+            },
+            utilization_percentage: {
+                $multiply: [
+                    {
+                        $divide: [
+                            {
+                                $size: {
+                                    $filter: {
+                                        input: "$slots",
+                                        as: "slot",
+                                        cond: { $eq: ["$$slot.status", "occupied"] }
+                                    }
+                                }
+                            },
+                            "$total_slots"
+                        ]
+                    },
+                    100
+                ]
+            }
+        }
+    }
+])
+
+// ============================================
+// QUERY 9: Get Transactions with Visitor and Vehicle Info
+// ============================================
+db.parking_transactions.aggregate([
+    {
+        $lookup: {
+            from: "visitors",
+            localField: "visitor_id",
+            foreignField: "visitor_id",
+            as: "visitor"
+        }
+    },
+    {
+        $lookup: {
+            from: "vehicles",
+            localField: "vehicle_id",
+            foreignField: "vehicle_id",
+            as: "vehicle"
+        }
+    },
+    {
+        $lookup: {
+            from: "parking_slots",
+            localField: "slot_id",
+            foreignField: "slot_id",
+            as: "slot"
+        }
+    },
+    {
+        $lookup: {
+            from: "parking_zones",
+            localField: "zone_id",
+            foreignField: "zone_id",
+            as: "zone"
+        }
+    }
+])
+
+// ============================================
+// QUERY 10: Get Transactions with Payments
+// ============================================
+db.parking_transactions.aggregate([
+    {
+        $lookup: {
+            from: "payments",
+            localField: "transaction_id",
+            foreignField: "transaction_id",
+            as: "payment_info"
+        }
+    },
+    {
+        $match: { "payment_info": { $ne: [] } }
+    }
+])
+
+// ============================================
+// QUERY 11: Calculate Total Revenue Today
+// ============================================
+db.payments.aggregate([
+    {
+        $match: {
+            payment_status: "completed",
+            payment_timestamp: {
+                $gte: new Date(new Date().setHours(0,0,0,0))
+            }
+        }
+    },
+    {
+        $group: {
+            _id: null,
+            total_revenue: { $sum: "$amount" },
+            transaction_count: { $sum: 1 }
+        }
+    }
+])
+
+// ============================================
+// QUERY 12: Get Revenue by Zone
+// ============================================
+db.parking_transactions.aggregate([
+    {
+        $match: {
+            status: "completed",
+            total_cost: { $ne: null }
+        }
+    },
+    {
+        $lookup: {
+            from: "parking_zones",
+            localField: "zone_id",
+            foreignField: "zone_id",
+            as: "zone"
+        }
+    },
+    {
+        $unwind: "$zone"
+    },
+    {
+        $group: {
+            _id: "$zone.zone_name",
+            total_revenue: { $sum: "$total_cost" },
+            transaction_count: { $sum: 1 },
+            avg_duration: { $avg: "$actual_duration_minutes" }
+        }
+    },
+    {
+        $sort: { total_revenue: -1 }
+    }
+])
+
+// ============================================
+// QUERY 13: Find Longest Parking Duration
+// ============================================
+db.parking_transactions.aggregate([
+    {
+        $match: {
+            status: "completed",
+            actual_duration_minutes: { $ne: null }
+        }
+    },
+    {
+        $sort: { actual_duration_minutes: -1 }
+    },
+    {
+        $limit: 10
+    },
+    {
+        $lookup: {
+            from: "visitors",
+            localField: "visitor_id",
+            foreignField: "visitor_id",
+            as: "visitor"
+        }
+    },
+    {
+        $lookup: {
+            from: "vehicles",
+            localField: "vehicle_id",
+            foreignField: "vehicle_id",
+            as: "vehicle"
+        }
+    }
+])
+
+// ============================================
+// QUERY 14: Get Visitors by Age Group
+// ============================================
+db.visitors.aggregate([
+    {
+        $project: {
+            visitor_id: 1,
+            person_count: 1,
+            avg_age: 1,
+            age_group: {
+                $cond: {
+                    if: { $lte: ["$avg_age", 18] },
+                    then: "Youth",
+                    else: {
+                        $cond: {
+                            if: { $lte: ["$avg_age", 35] },
+                            then: "Young Adult",
+                            else: {
+                                $cond: {
+                                    if: { $lte: ["$avg_age", 50] },
+                                    then: "Adult",
+                                    else: "Senior"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    {
+        $group: {
+            _id: "$age_group",
+            count: { $sum: 1 },
+            avg_person_count: { $avg: "$person_count" }
+        }
+    }
+])
+
+// ============================================
+// QUERY 15: Assign Parking Slot to New Visitor
+// ============================================
+// Step 1: Find available slot in Zone 001
+var availableSlot = db.parking_slots.findOne({
+    zone_id: "ZONE001",
+    status: "available"
+})
+
+// Step 2: Update slot status
+db.parking_slots.updateOne(
+    { slot_id: availableSlot.slot_id },
+    { 
+        $set: { 
+            status: "occupied",
+            updated_at: new Date()
+        }
+    }
+)
+
+// Step 3: Create new transaction
+db.parking_transactions.insertOne({
+    transaction_id: "TXN" + new Date().getTime(),
+    visitor_id: "VIS001",
+    vehicle_id: "VEH001",
+    slot_id: availableSlot.slot_id,
+    zone_id: availableSlot.zone_id,
+    entry_time: new Date(),
+    exit_time: null,
+    predicted_duration_minutes: 45.5,
+    actual_duration_minutes: null,
+    status: "active",
+    total_cost: null,
+    created_at: new Date(),
+    updated_at: new Date()
+})
+
+// Step 4: Update zone available count
+db.parking_zones.updateOne(
+    { zone_id: availableSlot.zone_id },
+    { $inc: { available_slots: -1 }, $set: { updated_at: new Date() } }
+)
+
+// ============================================
+// QUERY 16: Complete Parking Transaction
+// ============================================
+// Step 1: Get transaction
+var transaction = db.parking_transactions.findOne({ transaction_id: "TXN001" })
+var entryTime = transaction.entry_time
+var exitTime = new Date()
+var durationMinutes = (exitTime - entryTime) / (1000 * 60)
+
+// Step 2: Get zone hourly rate
+var zone = db.parking_zones.findOne({ zone_id: transaction.zone_id })
+var hours = Math.ceil(durationMinutes / 60)
+var totalCost = hours * zone.hourly_rate
+
+// Step 3: Update transaction
+db.parking_transactions.updateOne(
+    { transaction_id: "TXN001" },
+    {
+        $set: {
+            exit_time: exitTime,
+            actual_duration_minutes: durationMinutes,
+            status: "completed",
+            total_cost: totalCost,
+            updated_at: new Date()
+        }
+    }
+)
+
+// Step 4: Free up slot
+db.parking_slots.updateOne(
+    { slot_id: transaction.slot_id },
+    {
+        $set: {
+            status: "available",
+            updated_at: new Date()
+        }
+    }
+)
+
+// Step 5: Update zone available count
+db.parking_zones.updateOne(
+    { zone_id: transaction.zone_id },
+    { $inc: { available_slots: 1 }, $set: { updated_at: new Date() } }
+)
+
+// Step 6: Create payment record
+db.payments.insertOne({
+    payment_id: "PAY" + new Date().getTime(),
+    transaction_id: transaction.transaction_id,
+    amount: totalCost,
+    payment_method: "Credit Card",
+    payment_status: "completed",
+    payment_timestamp: exitTime,
+    card_last4: "1234",
+    created_at: new Date(),
+    updated_at: new Date()
+})
+
+// Step 7: Update visitor exit time
+db.visitors.updateOne(
+    { visitor_id: transaction.visitor_id },
+    {
+        $set: {
+            exit_timestamp: exitTime,
+            status: "completed",
+            updated_at: new Date()
+        }
+    }
+)
+
+// ============================================
+// QUERY 17: Find Vehicles by Owner Email
+// ============================================
+db.vehicles.find({ owner_email: "john.doe@email.com" })
+
+// ============================================
+// QUERY 18: Get Average Shopping Time
+// ============================================
+db.visitors.aggregate([
+    {
+        $match: {
+            exit_timestamp: { $ne: null }
+        }
+    },
+    {
+        $project: {
+            duration_minutes: {
+                $divide: [
+                    { $subtract: ["$exit_timestamp", "$entry_timestamp"] },
+                    60000
+                ]
+            }
+        }
+    },
+    {
+        $group: {
+            _id: null,
+            avg_duration: { $avg: "$duration_minutes" },
+            min_duration: { $min: "$duration_minutes" },
+            max_duration: { $max: "$duration_minutes" }
+        }
+    }
+])
+
+// ============================================
+// QUERY 19: Get Dashboard Statistics
+// ============================================
+db.parking_zones.aggregate([
+    {
+        $lookup: {
+            from: "parking_slots",
+            localField: "zone_id",
+            foreignField: "zone_id",
+            as: "slots"
+        }
+    },
+    {
+        $project: {
+            zone_name: 1,
+            total_slots: 1,
+            available_slots: 1,
+            occupied_slots: {
+                $size: {
+                    $filter: {
+                        input: "$slots",
+                        as: "slot",
+                        cond: { $eq: ["$$slot.status", "occupied"] }
+                    }
+                }
+            }
+        }
+    }
+])
+
+// ============================================
+// QUERY 20: Find Transactions by Vehicle License Plate
+// ============================================
+db.parking_transactions.aggregate([
+    {
+        $lookup: {
+            from: "vehicles",
+            localField: "vehicle_id",
+            foreignField: "vehicle_id",
+            as: "vehicle"
+        }
+    },
+    {
+        $unwind: "$vehicle"
+    },
+    {
+        $match: {
+            "vehicle.license_plate": "ABC-1234"
+        }
+    }
+])
+
+// ============================================
+// QUERY 21: Count Total Active Visitors
+// ============================================
+db.visitors.countDocuments({ status: "active" })
+
+// ============================================
+// QUERY 22: Count Total Occupied Slots
+// ============================================
+db.parking_slots.countDocuments({ status: "occupied" })
+
+// ============================================
+// QUERY 23: Get All Premium Slots
+// ============================================
+db.parking_slots.find({ slot_type: "Premium" })
+
+// ============================================
+// QUERY 24: Get Handicap Slots
+// ============================================
+db.parking_slots.find({ slot_type: "Handicap" })
+
+// ============================================
+// QUERY 25: Find Completed Transactions Today
+// ============================================
+db.parking_transactions.find({
+    status: "completed",
+    exit_time: {
+        $gte: new Date(new Date().setHours(0,0,0,0))
+    }
+})
+
+// ============================================
+// END OF OPERATIONAL QUERIES
+// ============================================
+
+

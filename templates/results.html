@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Results - SmartMallAI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-dark text-light">
+
+  <!-- Header -->
+  <nav class="navbar navbar-dark bg-gradient">
+    <div class="container">
+      <a href="/" class="navbar-brand fs-3 fw-bold text-info">🧠 SmartMallAI</a>
+      <span class="navbar-text text-secondary">Image Analysis Results</span>
+    </div>
+  </nav>
+
+  <div class="container my-5 glass-card p-4">
+
+    <h2 class="text-info fw-bold mb-4 text-center">📷 Analysis Summary</h2>
+
+    <!-- Image Display -->
+    <div class="row text-center mb-4">
+      <div class="col-md-6 mb-3">
+        <h5 class="text-warning mb-2">Uploaded Image</h5>
+        <img src="{{ image_path }}" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6 mb-3">
+        <h5 class="text-success mb-2">Detected & Annotated</h5>
+        <img src="{{ annotated_path }}" class="img-fluid rounded shadow">
+      </div>
+    </div>
+
+    <!-- Results Summary -->
+    <div class="row text-center mb-5">
+      <div class="col-md-3">
+        <div class="result-card">
+          <h4 class="text-info">👥 People</h4>
+          <p class="display-6 fw-bold">{{ person_count }}</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="result-card">
+          <h4 class="text-warning">🧠 Emotion</h4>
+          <p class="fs-4 fw-semibold">{{ people[0]['emotion'] if people else 'N/A' }}</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="result-card">
+          <h4 class="text-success">🕒 Time</h4>
+          <p class="fs-4 fw-semibold">{{ predicted_time }} mins</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="result-card">
+          <h4 class="text-primary">🅿️ Slot</h4>
+          <p class="fs-4 fw-semibold">{{ parking_slot['slot_number'] }}</p>
+          <small class="text-secondary">{{ parking_slot['zone'] }}</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Person Data -->
+    <h4 class="fw-bold text-info mb-3">👤 Individual Analysis</h4>
+    <div class="table-responsive">
+      <table class="table table-dark table-hover align-middle">
+        <thead class="table-info text-dark">
+          <tr>
+            <th>#</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Emotion</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for person in people %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ person['age'] }}</td>
+            <td>{{ person['gender'] }}</td>
+            <td>{{ person['emotion'] }}</td>
+            <td>{{ "%.2f" | format(person['emotion_confidence']) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Emotion Chart -->
+    <canvas id="emotionChart" height="100"></canvas>
+
+    <div class="text-center mt-4">
+      <a href="/" class="btn btn-outline-info px-4 py-2 mt-3 fw-semibold">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('emotionChart');
+    const emotionCounts = {};
+
+    {% for p in people %}
+      emotionCounts["{{ p['emotion'] }}"] = (emotionCounts["{{ p['emotion'] }}"] || 0) + 1;
+    {% endfor %}
+
+    new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: Object.keys(emotionCounts),
+        datasets: [{
+          data: Object.values(emotionCounts),
+          backgroundColor: [
+            'rgba(0, 255, 255, 0.6)',
+            'rgba(255, 193, 7, 0.6)',
+            'rgba(255, 99, 132, 0.6)',
+            'rgba(40, 167, 69, 0.6)',
+            'rgba(102, 51, 153, 0.6)',
+            'rgba(255, 165, 0, 0.6)'
+          ],
+          borderColor: '#121212',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        plugins: {
+          title: {
+            display: true,
+            text: 'Emotion Distribution (Detected People)',
+            color: '#00c2ff',
+            font: { size: 16 }
+          },
+          legend: {
+            labels: { color: '#fff' }
+          }
+        }
+      }
+    });
+  </script>
+
+  <footer class="text-center text-secondary mt-5 pb-3">
+    <small>SmartMallAI © 2025 — AI-Powered Mall Intelligence</small><br>
+    <small>Record ID: {{ record_id }} | {{ timestamp }}</small>
+  </footer>
+</body>
+</html>

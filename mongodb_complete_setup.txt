@@ -1,0 +1,556 @@
+// ============================================
+// SmartMallAI Parking System - Complete MongoDB Setup
+// Copy and paste these queries into MongoDB Shell
+// ============================================
+
+// ============================================
+// STEP 1: Connect to MongoDB and Switch Database
+// ============================================
+use SmartMallAI
+
+// ============================================
+// STEP 2: Create All Collections
+// ============================================
+db.createCollection("parking_zones")
+db.createCollection("parking_slots")
+db.createCollection("visitors")
+db.createCollection("vehicles")
+db.createCollection("parking_transactions")
+db.createCollection("payments")
+
+// ============================================
+// STEP 3: Insert Parking Zones Data
+// ============================================
+db.parking_zones.insertMany([
+    {
+        zone_id: "ZONE001",
+        zone_name: "Near Entrance",
+        zone_type: "Short Stay",
+        total_slots: 200,
+        available_slots: 200,
+        max_duration_minutes: 30,
+        hourly_rate: 2.50,
+        location: "Level 1, Near Main Entrance",
+        status: "active",
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        zone_id: "ZONE002",
+        zone_name: "Mid Zone",
+        zone_type: "Medium Stay",
+        total_slots: 500,
+        available_slots: 500,
+        max_duration_minutes: 90,
+        hourly_rate: 1.75,
+        location: "Level 2-3, Middle Section",
+        status: "active",
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        zone_id: "ZONE003",
+        zone_name: "Far Zone",
+        zone_type: "Long Stay",
+        total_slots: 300,
+        available_slots: 300,
+        max_duration_minutes: 480,
+        hourly_rate: 1.00,
+        location: "Level 4-5, Far End",
+        status: "active",
+        created_at: new Date(),
+        updated_at: new Date()
+    }
+])
+
+// ============================================
+// STEP 4: Insert Parking Slots for Zone 001 (Slots 1-200)
+// ============================================
+var zone1Slots = []
+for (var i = 1; i <= 200; i++) {
+    var slotNum = String(i).padStart(3, '0')
+    zone1Slots.push({
+        slot_id: "SLOT" + slotNum,
+        slot_number: i,
+        zone_id: "ZONE001",
+        slot_type: i <= 20 ? "Handicap" : (i <= 50 ? "Premium" : "Standard"),
+        status: "available",
+        is_reserved: false,
+        created_at: new Date(),
+        updated_at: new Date()
+    })
+}
+db.parking_slots.insertMany(zone1Slots)
+
+// ============================================
+// STEP 5: Insert Parking Slots for Zone 002 (Slots 201-700)
+// ============================================
+var zone2Slots = []
+for (var i = 201; i <= 700; i++) {
+    var slotNum = String(i).padStart(3, '0')
+    zone2Slots.push({
+        slot_id: "SLOT" + slotNum,
+        slot_number: i,
+        zone_id: "ZONE002",
+        slot_type: i <= 250 ? "Premium" : "Standard",
+        status: "available",
+        is_reserved: false,
+        created_at: new Date(),
+        updated_at: new Date()
+    })
+}
+db.parking_slots.insertMany(zone2Slots)
+
+// ============================================
+// STEP 6: Insert Parking Slots for Zone 003 (Slots 701-1000)
+// ============================================
+var zone3Slots = []
+for (var i = 701; i <= 1000; i++) {
+    var slotNum = String(i).padStart(3, '0')
+    zone3Slots.push({
+        slot_id: "SLOT" + slotNum,
+        slot_number: i,
+        zone_id: "ZONE003",
+        slot_type: "Standard",
+        status: "available",
+        is_reserved: false,
+        created_at: new Date(),
+        updated_at: new Date()
+    })
+}
+db.parking_slots.insertMany(zone3Slots)
+
+// ============================================
+// STEP 7: Insert Vehicles Data
+// ============================================
+db.vehicles.insertMany([
+    {
+        vehicle_id: "VEH001",
+        license_plate: "ABC-1234",
+        vehicle_type: "Car",
+        make: "Toyota",
+        model: "Camry",
+        color: "Silver",
+        owner_name: "John Doe",
+        owner_phone: "+1234567890",
+        owner_email: "john.doe@email.com",
+        is_registered: true,
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        vehicle_id: "VEH002",
+        license_plate: "XYZ-5678",
+        vehicle_type: "SUV",
+        make: "Honda",
+        model: "CR-V",
+        color: "Black",
+        owner_name: "Jane Smith",
+        owner_phone: "+1234567891",
+        owner_email: "jane.smith@email.com",
+        is_registered: true,
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        vehicle_id: "VEH003",
+        license_plate: "DEF-9012",
+        vehicle_type: "Car",
+        make: "Ford",
+        model: "Focus",
+        color: "Blue",
+        owner_name: "Bob Johnson",
+        owner_phone: "+1234567892",
+        owner_email: "bob.johnson@email.com",
+        is_registered: false,
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        vehicle_id: "VEH004",
+        license_plate: "GHI-3456",
+        vehicle_type: "SUV",
+        make: "Nissan",
+        model: "Rogue",
+        color: "White",
+        owner_name: "Alice Brown",
+        owner_phone: "+1234567893",
+        owner_email: "alice.brown@email.com",
+        is_registered: true,
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        vehicle_id: "VEH005",
+        license_plate: "JKL-7890",
+        vehicle_type: "Car",
+        make: "Hyundai",
+        model: "Elantra",
+        color: "Red",
+        owner_name: "Charlie Wilson",
+        owner_phone: "+1234567894",
+        owner_email: "charlie.wilson@email.com",
+        is_registered: true,
+        created_at: new Date(),
+        updated_at: new Date()
+    }
+])
+
+// ============================================
+// STEP 8: Insert Visitors Data with Embedded Person Documents
+// ============================================
+db.visitors.insertMany([
+    {
+        visitor_id: "VIS001",
+        entry_timestamp: new Date("2025-01-15T10:30:00Z"),
+        exit_timestamp: null,
+        person_count: 2,
+        people: [
+            {
+                age: 25,
+                gender: "Male",
+                emotion: "happy",
+                emotion_confidence: 0.85
+            },
+            {
+                age: 30,
+                gender: "Female",
+                emotion: "neutral",
+                emotion_confidence: 0.72
+            }
+        ],
+        predicted_shopping_time: 45.5,
+        avg_age: 27.5,
+        male_count: 1,
+        female_count: 1,
+        dominant_emotion: "happy",
+        image_path: "static/uploads/visitor001.jpg",
+        status: "active",
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        visitor_id: "VIS002",
+        entry_timestamp: new Date("2025-01-15T11:00:00Z"),
+        exit_timestamp: null,
+        person_count: 1,
+        people: [
+            {
+                age: 35,
+                gender: "Male",
+                emotion: "neutral",
+                emotion_confidence: 0.68
+            }
+        ],
+        predicted_shopping_time: 25.0,
+        avg_age: 35.0,
+        male_count: 1,
+        female_count: 0,
+        dominant_emotion: "neutral",
+        image_path: "static/uploads/visitor002.jpg",
+        status: "active",
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        visitor_id: "VIS003",
+        entry_timestamp: new Date("2025-01-15T09:15:00Z"),
+        exit_timestamp: new Date("2025-01-15T11:45:00Z"),
+        person_count: 4,
+        people: [
+            {
+                age: 40,
+                gender: "Male",
+                emotion: "happy",
+                emotion_confidence: 0.92
+            },
+            {
+                age: 38,
+                gender: "Female",
+                emotion: "happy",
+                emotion_confidence: 0.88
+            },
+            {
+                age: 12,
+                gender: "Male",
+                emotion: "happy",
+                emotion_confidence: 0.95
+            },
+            {
+                age: 10,
+                gender: "Female",
+                emotion: "happy",
+                emotion_confidence: 0.90
+            }
+        ],
+        predicted_shopping_time: 120.0,
+        avg_age: 25.0,
+        male_count: 2,
+        female_count: 2,
+        dominant_emotion: "happy",
+        image_path: "static/uploads/visitor003.jpg",
+        status: "completed",
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        visitor_id: "VIS004",
+        entry_timestamp: new Date("2025-01-15T14:20:00Z"),
+        exit_timestamp: null,
+        person_count: 3,
+        people: [
+            {
+                age: 28,
+                gender: "Female",
+                emotion: "happy",
+                emotion_confidence: 0.78
+            },
+            {
+                age: 32,
+                gender: "Male",
+                emotion: "neutral",
+                emotion_confidence: 0.65
+            },
+            {
+                age: 5,
+                gender: "Female",
+                emotion: "happy",
+                emotion_confidence: 0.88
+            }
+        ],
+        predicted_shopping_time: 75.0,
+        avg_age: 21.67,
+        male_count: 1,
+        female_count: 2,
+        dominant_emotion: "happy",
+        image_path: "static/uploads/visitor004.jpg",
+        status: "active",
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        visitor_id: "VIS005",
+        entry_timestamp: new Date("2025-01-15T08:00:00Z"),
+        exit_timestamp: new Date("2025-01-15T10:30:00Z"),
+        person_count: 1,
+        people: [
+            {
+                age: 45,
+                gender: "Male",
+                emotion: "neutral",
+                emotion_confidence: 0.70
+            }
+        ],
+        predicted_shopping_time: 30.0,
+        avg_age: 45.0,
+        male_count: 1,
+        female_count: 0,
+        dominant_emotion: "neutral",
+        image_path: "static/uploads/visitor005.jpg",
+        status: "completed",
+        created_at: new Date(),
+        updated_at: new Date()
+    }
+])
+
+// ============================================
+// STEP 9: Insert Parking Transactions Data
+// ============================================
+db.parking_transactions.insertMany([
+    {
+        transaction_id: "TXN001",
+        visitor_id: "VIS001",
+        vehicle_id: "VEH001",
+        slot_id: "SLOT0155",
+        zone_id: "ZONE001",
+        entry_time: new Date("2025-01-15T10:30:00Z"),
+        exit_time: null,
+        predicted_duration_minutes: 45.5,
+        actual_duration_minutes: null,
+        status: "active",
+        total_cost: null,
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        transaction_id: "TXN002",
+        visitor_id: "VIS002",
+        vehicle_id: "VEH002",
+        slot_id: "SLOT0042",
+        zone_id: "ZONE001",
+        entry_time: new Date("2025-01-15T11:00:00Z"),
+        exit_time: null,
+        predicted_duration_minutes: 25.0,
+        actual_duration_minutes: null,
+        status: "active",
+        total_cost: null,
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        transaction_id: "TXN003",
+        visitor_id: "VIS003",
+        vehicle_id: "VEH003",
+        slot_id: "SLOT0750",
+        zone_id: "ZONE003",
+        entry_time: new Date("2025-01-15T09:15:00Z"),
+        exit_time: new Date("2025-01-15T11:45:00Z"),
+        predicted_duration_minutes: 120.0,
+        actual_duration_minutes: 150.0,
+        status: "completed",
+        total_cost: 2.50,
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        transaction_id: "TXN004",
+        visitor_id: "VIS004",
+        vehicle_id: "VEH004",
+        slot_id: "SLOT0350",
+        zone_id: "ZONE002",
+        entry_time: new Date("2025-01-15T14:20:00Z"),
+        exit_time: null,
+        predicted_duration_minutes: 75.0,
+        actual_duration_minutes: null,
+        status: "active",
+        total_cost: null,
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        transaction_id: "TXN005",
+        visitor_id: "VIS005",
+        vehicle_id: "VEH005",
+        slot_id: "SLOT0010",
+        zone_id: "ZONE001",
+        entry_time: new Date("2025-01-15T08:00:00Z"),
+        exit_time: new Date("2025-01-15T10:30:00Z"),
+        predicted_duration_minutes: 30.0,
+        actual_duration_minutes: 150.0,
+        status: "completed",
+        total_cost: 5.00,
+        created_at: new Date(),
+        updated_at: new Date()
+    }
+])
+
+// ============================================
+// STEP 10: Insert Payments Data
+// ============================================
+db.payments.insertMany([
+    {
+        payment_id: "PAY001",
+        transaction_id: "TXN003",
+        amount: 2.50,
+        payment_method: "Credit Card",
+        payment_status: "completed",
+        payment_timestamp: new Date("2025-01-15T11:45:00Z"),
+        card_last4: "1234",
+        created_at: new Date(),
+        updated_at: new Date()
+    },
+    {
+        payment_id: "PAY002",
+        transaction_id: "TXN005",
+        amount: 5.00,
+        payment_method: "Credit Card",
+        payment_status: "completed",
+        payment_timestamp: new Date("2025-01-15T10:30:00Z"),
+        card_last4: "5678",
+        created_at: new Date(),
+        updated_at: new Date()
+    }
+])
+
+// ============================================
+// STEP 11: Create Indexes for Performance
+// ============================================
+
+// Indexes for parking_zones
+db.parking_zones.createIndex({ zone_id: 1 }, { unique: true })
+db.parking_zones.createIndex({ status: 1 })
+
+// Indexes for parking_slots
+db.parking_slots.createIndex({ slot_id: 1 }, { unique: true })
+db.parking_slots.createIndex({ zone_id: 1 })
+db.parking_slots.createIndex({ status: 1 })
+db.parking_slots.createIndex({ slot_number: 1 })
+
+// Indexes for visitors
+db.visitors.createIndex({ visitor_id: 1 }, { unique: true })
+db.visitors.createIndex({ entry_timestamp: -1 })
+db.visitors.createIndex({ status: 1 })
+
+// Indexes for vehicles
+db.vehicles.createIndex({ vehicle_id: 1 }, { unique: true })
+db.vehicles.createIndex({ license_plate: 1 }, { unique: true })
+db.vehicles.createIndex({ owner_email: 1 })
+
+// Indexes for parking_transactions
+db.parking_transactions.createIndex({ transaction_id: 1 }, { unique: true })
+db.parking_transactions.createIndex({ visitor_id: 1 })
+db.parking_transactions.createIndex({ vehicle_id: 1 })
+db.parking_transactions.createIndex({ slot_id: 1 })
+db.parking_transactions.createIndex({ zone_id: 1 })
+db.parking_transactions.createIndex({ status: 1 })
+db.parking_transactions.createIndex({ entry_time: -1 })
+
+// Indexes for payments
+db.payments.createIndex({ payment_id: 1 }, { unique: true })
+db.payments.createIndex({ transaction_id: 1 }, { unique: true })
+db.payments.createIndex({ payment_status: 1 })
+
+// ============================================
+// STEP 12: Update Slot Status Based on Transactions
+// ============================================
+db.parking_slots.updateMany(
+    { slot_id: { $in: ["SLOT0155", "SLOT0042", "SLOT0350"] } },
+    { $set: { status: "occupied", updated_at: new Date() } }
+)
+
+db.parking_zones.updateOne(
+    { zone_id: "ZONE001" },
+    { $inc: { available_slots: -2 }, $set: { updated_at: new Date() } }
+)
+
+db.parking_zones.updateOne(
+    { zone_id: "ZONE002" },
+    { $inc: { available_slots: -1 }, $set: { updated_at: new Date() } }
+)
+
+db.parking_zones.updateOne(
+    { zone_id: "ZONE003" },
+    { $inc: { available_slots: -1 }, $set: { updated_at: new Date() } }
+)
+
+// ============================================
+// STEP 13: Verification Queries
+// ============================================
+print("=== Collection Counts ===")
+print("Parking Zones: " + db.parking_zones.countDocuments())
+print("Parking Slots: " + db.parking_slots.countDocuments())
+print("Visitors: " + db.visitors.countDocuments())
+print("Vehicles: " + db.vehicles.countDocuments())
+print("Parking Transactions: " + db.parking_transactions.countDocuments())
+print("Payments: " + db.payments.countDocuments())
+
+print("\n=== Sample Zone ===")
+db.parking_zones.findOne()
+
+print("\n=== Sample Slot ===")
+db.parking_slots.findOne()
+
+print("\n=== Sample Visitor ===")
+db.visitors.findOne()
+
+print("\n=== Sample Transaction ===")
+db.parking_transactions.findOne()
+
+print("\n=== Sample Payment ===")
+db.payments.findOne()
+
+// ============================================
+// END OF SETUP QUERIES
+// ============================================
+
+

@@ -1,0 +1,47 @@
+// ============================================
+// SmartMallAI Parking System - Cleanup Queries
+// Use these to delete all data (for testing/reset)
+// ============================================
+
+use SmartMallAI
+
+// ============================================
+// Delete All Documents from Collections
+// ============================================
+db.parking_zones.deleteMany({})
+db.parking_slots.deleteMany({})
+db.visitors.deleteMany({})
+db.vehicles.deleteMany({})
+db.parking_transactions.deleteMany({})
+db.payments.deleteMany({})
+
+// ============================================
+// Drop All Collections (Complete Removal)
+// ============================================
+db.parking_zones.drop()
+db.parking_slots.drop()
+db.visitors.drop()
+db.vehicles.drop()
+db.parking_transactions.drop()
+db.payments.drop()
+
+// ============================================
+// Drop Database (Complete Removal)
+// ============================================
+db.dropDatabase()
+
+// ============================================
+// Verify Deletion
+// ============================================
+db.parking_zones.countDocuments()
+db.parking_slots.countDocuments()
+db.visitors.countDocuments()
+db.vehicles.countDocuments()
+db.parking_transactions.countDocuments()
+db.payments.countDocuments()
+
+// ============================================
+// END OF CLEANUP QUERIES
+// ============================================
+
+
