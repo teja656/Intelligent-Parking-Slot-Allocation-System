@@ -76,6 +76,15 @@ SmartMallAI/
 - scikit-learn - Machine learning
 - MongoDB - Database
 - Chart.js - Analytics visualization
+## 📸 Output Screenshots
+
+### 🧍 Person Detection (YOLOv8)
+![Detection](static/uploads/output2.png)
+
+
+### 📊 Dashboard Analytics
+![Dashboard](static/uploads/output1.png)
+
 
 ## Contributing
 
